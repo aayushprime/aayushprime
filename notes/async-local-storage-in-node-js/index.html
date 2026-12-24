@@ -103,14 +103,14 @@ This is the exact problem AsyncLocalStorage solves.
 </span></span><span class=line><span class=cl>  <span class=p>};</span>
 </span></span><span class=line><span class=cl><span class=p>}</span>
 </span></span><span class=line><span class=cl>
-</span></span><span class=line><span class=cl><span class=kr>type</span> <span class=nx>Client</span> <span class=o>=</span> <span class=nx>ReturnType</span><span class=p>&lt;</span><span class=nt>typeof</span> <span class=na>createClient</span><span class=p>&gt;;</span>
+</span></span><span class=line><span class=cl><span class=kr>type</span> <span class=nx>Client</span> <span class=o>=</span> <span class=nx>ReturnType</span><span class=o>&lt;</span><span class=k>typeof</span> <span class=nx>createClient</span><span class=o>&gt;</span><span class=p>;</span>
 </span></span><span class=line><span class=cl>
 </span></span><span class=line><span class=cl><span class=c1>// create a store
 </span></span></span><span class=line><span class=cl><span class=kr>const</span> <span class=nx>store</span> <span class=o>=</span> <span class=k>new</span> <span class=nx>AsyncLocalStorage</span><span class=p>();</span>
 </span></span><span class=line><span class=cl>
 </span></span><span class=line><span class=cl><span class=c1>// mock db class
 </span></span></span><span class=line><span class=cl><span class=kr>class</span> <span class=nx>DB</span> <span class=p>{</span>
-</span></span><span class=line><span class=cl>  <span class=kr>async</span> <span class=kd>with</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;(</span><span class=nx>fn</span><span class=o>:</span> <span class=p>(</span><span class=nx>client</span>: <span class=kt>Client</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>Promise</span><span class=p>&lt;</span><span class=nt>T</span><span class=p>&gt;)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>  <span class=kr>async</span> <span class=kd>with</span><span class=o>&lt;</span><span class=nx>T</span><span class=o>&gt;</span><span class=p>(</span><span class=nx>fn</span><span class=o>:</span> <span class=p>(</span><span class=nx>client</span>: <span class=kt>Client</span><span class=p>)</span> <span class=o>=&gt;</span> <span class=nx>Promise</span><span class=o>&lt;</span><span class=nx>T</span><span class=o>&gt;</span><span class=p>)</span> <span class=p>{</span>
 </span></span><span class=line><span class=cl>    <span class=c1>// get the context
 </span></span></span><span class=line><span class=cl>    <span class=kr>const</span> <span class=nx>client</span> <span class=o>=</span> <span class=nx>store</span><span class=p>.</span><span class=nx>getStore</span><span class=p>()</span> <span class=kr>as</span> <span class=nx>Client</span> <span class=o>|</span> <span class=kc>undefined</span><span class=p>;</span>
 </span></span><span class=line><span class=cl>    <span class=c1>// if i am already in the context reuse the client
